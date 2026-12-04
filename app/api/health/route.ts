@@ -7,6 +7,7 @@ import type { HealthStatusResponse } from "@/types/copilot";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 export async function GET() {
   const cfg = getServerConfig();

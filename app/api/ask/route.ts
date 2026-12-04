@@ -5,6 +5,7 @@ import type { ProgressStepEvent } from "@/types/copilot";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const askRequestSchema = z.object({
   question: z
