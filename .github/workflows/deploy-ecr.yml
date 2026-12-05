@@ -39,6 +39,8 @@ jobs:
     name: Build & Push to Amazon ECR
     needs: test
     runs-on: ubuntu-latest
+    env:
+      APP_RUNNER_SERVICE_ARN: ${{ secrets.APP_RUNNER_SERVICE_ARN }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -72,6 +74,6 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Trigger AWS App Runner deployment (optional)
-        if: ${{ secrets.APP_RUNNER_SERVICE_ARN != '' }}
+        if: env.APP_RUNNER_SERVICE_ARN != ''
         run: |
-          aws apprunner start-deployment --service-arn "${{ secrets.APP_RUNNER_SERVICE_ARN }}"
+          aws apprunner start-deployment --service-arn "$APP_RUNNER_SERVICE_ARN"
