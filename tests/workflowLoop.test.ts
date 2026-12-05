@@ -1,5 +1,6 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import type { ApprovedSchema } from "@/types/copilot";
+import { runHrCopilotWorkflow } from "@/lib/graph/workflow";
 
 const mockSchema: ApprovedSchema = {
   database: "HR Analytics",
@@ -40,13 +41,12 @@ vi.mock("@/lib/db/execute", () => ({
 
 describe("LangGraph bounded retry and workflow orchestration", () => {
   beforeEach(() => {
-    vi.clearAllMocks();
+    vi.resetAllMocks();
     process.env.ALLOWED_TABLES = "dbo.Attrition_HR";
     process.env.MAX_SQL_REPAIRS = "2";
   });
 
   it("retries failed SQL validation and succeeds on repair attempt 1", async () => {
-    const { runHrCopilotWorkflow } = await import("@/lib/graph/workflow");
 
     invokeMock
       // 1. classifyIntent
@@ -121,7 +121,6 @@ describe("LangGraph bounded retry and workflow orchestration", () => {
   });
 
   it("stops after maximum 2 repair attempts (3 total attempts) on persistent failures", async () => {
-    const { runHrCopilotWorkflow } = await import("@/lib/graph/workflow");
 
     invokeMock
       .mockResolvedValueOnce({
